@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111111"><meta name="description" content="Point Card loyalty cards for REST IN ART and ART & ADDA.">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>Point Card</title><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./">POINT<span>CARD</span></a><button id="installBtn" class="small hidden">Install app</button></header>
+<main>
+  <section id="homeView" class="view">
+    <div class="hero"><p class="eyebrow">TWO PLACES. ONE LOYALTY SYSTEM.</p><h1>Your visits<br><em>add up.</em></h1><p>Keep your REST IN ART and ART & ADDA points in one simple place.</p></div>
+    <div class="choice-grid">
+      <button class="business-card tattoo" data-business="rest_in_art"><span class="tag">TATTOO STUDIO</span><strong>REST IN ART</strong><span>Collect 8 points. Reward details coming soon.</span><b>Open card →</b></button>
+      <button class="business-card cafe" data-business="art_and_adda"><span class="tag">CAFÉ</span><strong>ART & ADDA</strong><span>Collect 8 points. Enjoy a free item of your choice.</span><b>Open card →</b></button>
+    </div>
+    <button id="staffEntry" class="text-button">Staff sign in</button>
+  </section>
+
+  <section id="customerView" class="view hidden">
+    <button class="back" data-back>← Back</button>
+    <div id="customerCard" class="loyalty-card">
+      <div class="card-head"><span class="card-brand">POINT CARD</span><span id="businessLabel" class="card-type"></span></div>
+      <p class="customer-greeting">Welcome, <strong id="customerName">Customer</strong></p>
+      <h2 id="pointsCount">0 <small>/ 8 POINTS</small></h2>
+      <div id="stamps" class="stamps" aria-label="Your collected points"></div>
+      <p id="rewardText" class="reward"></p>
+      <div class="card-foot"><span>Show your QR at checkout</span><div id="customerQr" class="qr"></div></div>
+    </div>
+    <p class="muted center">Your points are updated by staff after a qualifying visit. Keep this link private.</p>
+  </section>
+
+  <section id="staffView" class="view hidden">
+    <button class="back" data-back>← Home</button>
+    <div class="section-heading"><p class="eyebrow">TEAM ACCESS</p><h1>Staff <em>desk.</em></h1></div>
+    <div id="loginPanel" class="panel">
+      <label>Email<input id="staffEmail" type="email" autocomplete="username" placeholder="staff@example.com"></label>
+      <label>Password<input id="staffPassword" type="password" autocomplete="current-password" placeholder="Password"></label>
+      <button id="loginBtn" class="primary">Sign in</button><p id="loginMessage" class="status"></p>
+    </div>
+    <div id="dashboard" class="hidden">
+      <div class="panel">
+        <div class="panel-title"><h2>Find a card</h2><button id="logoutBtn" class="text-button">Sign out</button></div>
+        <label>Customer QR / card token<input id="tokenInput" placeholder="Paste or scan card token"></label>
+        <div class="button-row"><button id="loadCardBtn" class="primary">Load card</button><button id="scanBtn" class="secondary">Scan QR</button></div>
+        <video id="scanner" class="hidden" playsinline></video><p id="staffMessage" class="status"></p>
+      </div>
+      <div id="activeCardPanel" class="panel hidden">
+        <p class="eyebrow">SELECTED CUSTOMER</p><h2 id="activeName">Customer</h2><p id="activeBusiness" class="muted"></p>
+        <p class="big-points" id="activePoints">0 / 8</p>
+        <div class="button-row"><button id="addPointBtn" class="primary">＋ Add 1 point</button><button id="redeemBtn" class="secondary">Redeem reward</button></div>
+      </div>
+      <div class="panel">
+        <h2>Create a card</h2>
+        <label>Customer name<input id="newName" placeholder="Customer name"></label>
+        <label>Phone (optional)<input id="newPhone" inputmode="tel" placeholder="Phone number"></label>
+        <label>Business<select id="newBusiness"><option value="rest_in_art">REST IN ART</option><option value="art_and_adda">ART & ADDA</option></select></label>
+        <button id="createBtn" class="primary">Create customer card</button><p id="createMessage" class="status"></p>
+        <div id="newCardResult" class="hidden"><p>Share this customer link or QR:</p><input id="newCardUrl" readonly><button id="copyLinkBtn" class="secondary">Copy link</button><div id="newCardQr" class="qr large-qr"></div></div>
+      </div>
+      <div class="panel"><div class="panel-title"><h2>Recent cards</h2><button id="refreshBtn" class="text-button">Refresh</button></div><div id="recentCards" class="recent-list"></div></div>
+    </div>
+  </section>
+</main>
+<footer>POINT CARD · A small thank-you for coming back.</footer>
+<div id="toast" role="status" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="./app.js"></script>
+</body></html>
