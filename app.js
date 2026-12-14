@@ -1,5 +1,5 @@
 /* Point Card — configure SUPABASE_URL and SUPABASE_ANON_KEY below. */
-const SUPABASE_URL = "https://ukrizezxtcbhkzapbrov";
+const SUPABASE_URL = "https://ukrizezxtcbhkzapbrov.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_xaIFwZcwCJ335thU7i--VQ_BvjBcbrX";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
